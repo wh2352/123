@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface InkTransitionProps {
@@ -7,6 +8,9 @@ interface InkTransitionProps {
 
 // 水墨风格动画转场
 export default function InkTransition({ show, onComplete }: InkTransitionProps) {
+  // 每次转场随机呈现「福」或羊年的「羊」
+  const glyph = useMemo(() => (Math.random() < 0.35 ? '羊' : '福'), [show]);
+
   return (
     <AnimatePresence onExitComplete={onComplete}>
       {show && (
@@ -17,7 +21,7 @@ export default function InkTransition({ show, onComplete }: InkTransitionProps) 
           exit={{ opacity: 0 }}
           transition={{ duration: 1.5 }}
         >
-          {/* Ink splatter circles */}
+          {/* 墨团 */}
           {[...Array(8)].map((_, i) => (
             <motion.div
               key={i}
@@ -25,28 +29,17 @@ export default function InkTransition({ show, onComplete }: InkTransitionProps) 
               style={{
                 left: `${10 + (i % 4) * 25}%`,
                 top: `${15 + Math.floor(i / 4) * 40}%`,
-                background: `radial-gradient(ellipse, 
-                  rgba(20, 20, 30, 0.9) 0%, 
-                  rgba(30, 25, 35, 0.6) 40%, 
-                  rgba(40, 35, 45, 0.2) 70%, 
-                  transparent 100%)`,
+                background:
+                  'radial-gradient(ellipse, rgba(20,20,30,0.9) 0%, rgba(30,25,35,0.6) 40%, rgba(40,35,45,0.2) 70%, transparent 100%)',
                 filter: 'blur(20px)',
               }}
               initial={{ width: 0, height: 0, opacity: 0 }}
-              animate={{
-                width: ['0px', '400px', '500px'],
-                height: ['0px', '400px', '500px'],
-                opacity: [0, 0.8, 0.4],
-              }}
-              transition={{
-                duration: 2.5,
-                delay: i * 0.15,
-                ease: [0.25, 0.46, 0.45, 0.94],
-              }}
+              animate={{ width: ['0px', '400px', '500px'], height: ['0px', '400px', '500px'], opacity: [0, 0.8, 0.4] }}
+              transition={{ duration: 2.5, delay: i * 0.15, ease: [0.25, 0.46, 0.45, 0.94] }}
             />
           ))}
 
-          {/* Ink drip effect */}
+          {/* 墨滴 */}
           {[...Array(5)].map((_, i) => (
             <motion.div
               key={`drip-${i}`}
@@ -58,19 +51,12 @@ export default function InkTransition({ show, onComplete }: InkTransitionProps) 
                 filter: 'blur(3px)',
               }}
               initial={{ height: 0, opacity: 0 }}
-              animate={{
-                height: ['0vh', '60vh', '80vh'],
-                opacity: [0, 0.6, 0],
-              }}
-              transition={{
-                duration: 3,
-                delay: 0.5 + i * 0.2,
-                ease: 'easeOut',
-              }}
+              animate={{ height: ['0vh', '60vh', '80vh'], opacity: [0, 0.6, 0] }}
+              transition={{ duration: 3, delay: 0.5 + i * 0.2, ease: 'easeOut' }}
             />
           ))}
 
-          {/* Central ink wash text */}
+          {/* 中央字 */}
           <motion.div
             className="absolute inset-0 flex items-center justify-center"
             initial={{ opacity: 0, scale: 0.5 }}
@@ -89,13 +75,11 @@ export default function InkTransition({ show, onComplete }: InkTransitionProps) 
                   fontFamily: '"SimSun", "STSong", serif',
                 }}
               >
-                福
+                {glyph}
               </p>
               <motion.div
                 className="mt-4 h-0.5 mx-auto"
-                style={{
-                  background: 'linear-gradient(90deg, transparent, rgba(100, 80, 120, 0.5), transparent)',
-                }}
+                style={{ background: 'linear-gradient(90deg, transparent, rgba(100, 80, 120, 0.5), transparent)' }}
                 initial={{ width: 0 }}
                 animate={{ width: '200px' }}
                 transition={{ duration: 1.5, delay: 1 }}
