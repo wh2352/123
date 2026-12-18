@@ -10,7 +10,7 @@ import GoatMascot from './components/GoatMascot';
 import BlessingWall from './components/BlessingWall';
 import Countdown from './components/Countdown';
 import QrEntry from './components/QrEntry';
-import VisitCounter from './components/VisitCounter';
+import VisitCounter, { VisitStatsBlock } from './components/VisitCounter';
 import { useBlessings } from './hooks/useBlessings';
 import { toggleBackgroundMusic, stopBackgroundMusic } from './utils/audio';
 import { readAccessName } from './utils/visibility';
@@ -372,6 +372,9 @@ function App() {
                 <p className="text-[10px] mt-0.5" style={{ color: 'rgba(255, 215, 0, 0.25)', fontFamily: FONT_SERIF }}>
                   公开静态页 · 内容仅保存在本机浏览器
                 </p>
+                <div className="mt-1.5">
+                  <VisitStatsBlock />
+                </div>
               </div>
             </motion.div>
           )}
