@@ -10,6 +10,7 @@ import GoatMascot from './components/GoatMascot';
 import BlessingWall from './components/BlessingWall';
 import Countdown from './components/Countdown';
 import QrEntry from './components/QrEntry';
+import VisitCounter from './components/VisitCounter';
 import { useBlessings } from './hooks/useBlessings';
 import { toggleBackgroundMusic, stopBackgroundMusic } from './utils/audio';
 import { readAccessName } from './utils/visibility';
@@ -253,6 +254,9 @@ function App() {
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* 访问量统计 */}
+        <VisitCounter />
 
         {/* 授权链接落地提示 */}
         <AnimatePresence>
